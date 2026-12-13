@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Insurance Cost Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-idle">
+
+  <!-- Live animated background -->
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <canvas id="particles"></canvas>
+  </div>
+
+  <main class="layout">
+    <header class="intro">
+      <h1>What will your cover cost?</h1>
+      <p>Enter a few details and the model estimates your yearly insurance charges.</p>
+    </header>
+
+    <div class="panels">
+      <!-- FORM -->
+      <section class="card form-card" aria-labelledby="form-title">
+        <h2 id="form-title">Your details</h2>
+
+        <div id="banner" class="banner" role="alert" hidden></div>
+
+        <form id="predict-form" novalidate>
+          <div class="grid">
+            <div class="field">
+              <label for="age">Age</label>
+              <input id="age" name="age" type="number" inputmode="numeric" min="11" max="100" step="1" placeholder="e.g. 34" />
+              <p class="err" data-for="age"></p>
+            </div>
+
+            <div class="field">
+              <label for="bmi">BMI</label>
+              <input id="bmi" name="bmi" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="e.g. 26.4" />
+              <p class="err" data-for="bmi"></p>
+            </div>
+
+            <div class="field">
+              <label id="sex-label">Sex</label>
+              <div class="seg" role="radiogroup" aria-labelledby="sex-label">
+                <label><input type="radio" name="sex" value="Male" /><span>Male</span></label>
+                <label><input type="radio" name="sex" value="Female" /><span>Female</span></label>
+              </div>
+              <p class="err" data-for="sex"></p>
+            </div>
+
+            <div class="field">
+              <label id="smoker-label">Smoker</label>
+              <div class="seg" role="radiogroup" aria-labelledby="smoker-label">
+                <label><input type="radio" name="smoker" value="no" /><span>No</span></label>
+                <label><input type="radio" name="smoker" value="yes" /><span>Yes</span></label>
+              </div>
+              <p class="err" data-for="smoker"></p>
+            </div>
+
+            <div class="field">
+              <label for="children">Children</label>
+              <div class="stepper">
+                <button type="button" id="child-minus" aria-label="Decrease children">−</button>
+                <input id="children" name="children" type="number" inputmode="numeric" min="0" step="1" value="0" />
+                <button type="button" id="child-plus" aria-label="Increase children">+</button>
+              </div>
+              <p class="err" data-for="children"></p>
+            </div>
+
+            <div class="field wide">
+              <label id="region-label">Region</label>
+              <div class="seg four" role="radiogroup" aria-labelledby="region-label">
+                <label><input type="radio" name="region" value="north" /><span>North</span></label>
+                <label><input type="radio" name="region" value="south" /><span>South</span></label>
+                <label><input type="radio" name="region" value="east" /><span>East</span></label>
+                <label><input type="radio" name="region" value="west" /><span>West</span></label>
+              </div>
+              <p class="err" data-for="region"></p>
+            </div>
+          </div>
+
+          <button id="submit-btn" class="btn" type="submit">
+            <span class="btn-label">Estimate my cost</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </section>
+
+      <!-- RESULT -->
+      <section class="card result-card" aria-live="polite" aria-labelledby="result-title">
+        <h2 id="result-title" class="sr-only">Prediction result</h2>
+
+        <div id="state-empty" class="state">
+          <div class="ring" aria-hidden="true"></div>
+          <p class="muted">Your estimate will appear here.</p>
+        </div>
+
+        <div id="state-loading" class="state" hidden>
+          <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="muted">Running the model…</p>
+        </div>
+
+        <div id="state-result" class="state" hidden>
+          <p class="result-label">Estimated yearly charges</p>
+          <p class="score" id="score">$0</p>
+          <span class="chip" id="range-chip">Mid range</span>
+
+          <div class="gauge" aria-hidden="true">
+            <div class="gauge-track"><div class="gauge-fill" id="gauge-fill"></div></div>
+            <div class="gauge-scale"><span>Lower</span><span>Higher</span></div>
+          </div>
+
+          <p class="note" id="range-note"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
