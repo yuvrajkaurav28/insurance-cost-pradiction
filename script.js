@@ -2,7 +2,7 @@
 
 /* ================= CONFIG ================= */
 const CONFIG = {
-  API_BASE: 'http://127.0.0.1:3000',
+  API_BASE: 'https://insurance-cost-pradiction.onrender.com',
   TIMEOUT_MS: 15000,
   // Score ranges that decide the background theme
   LOW_MAX: 8000,      // below this -> "low" theme (amber-coral, energetic)
